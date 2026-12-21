@@ -1,5 +1,4 @@
-﻿
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 
@@ -28,7 +27,7 @@ function Login({ toggleTheme, theme }) {
       const data = await login(email, password)
 
       setNotice(
-        `Â¡Bienvenido, ${data.user.name}! AutenticaciÃ³n correcta.`
+        `¡Bienvenido, ${data.user.name}! Autenticación correcta.`
       )
 
       navigate('/dashboard', { replace: true })
@@ -66,11 +65,11 @@ function Login({ toggleTheme, theme }) {
           <p className="brand-description">
             Controla tu inventario.
             <br />
-            Simplifica tu gestiÃ³n.
+            Simplifica tu gestión.
           </p>
 
           <p className="brand-secondary">
-            Una plataforma diseÃ±ada para ayudarte a administrar
+            Una plataforma diseñada para ayudarte a administrar
             productos, existencias y movimientos desde un solo lugar.
           </p>
 
@@ -78,7 +77,7 @@ function Login({ toggleTheme, theme }) {
 
         <div className="brand-footer">
           <span>Inventory Manager</span>
-          <span>GestiÃ³n inteligente de inventario</span>
+          <span>Gestión inteligente de inventario</span>
         </div>
       </div>
 
@@ -99,7 +98,7 @@ function Login({ toggleTheme, theme }) {
                 : 'Cambiar a tema oscuro'
             }
           >
-            {theme === 'dark' ? 'â˜€' : 'â˜¾'}
+            {theme === 'dark' ? '☀' : '☾'}
             <span>
               {theme === 'dark' ? 'Tema claro' : 'Tema oscuro'}
             </span>
@@ -123,7 +122,7 @@ function Login({ toggleTheme, theme }) {
           <form className="login-form" onSubmit={handleSubmit}>
 
             <div className="form-group">
-              <label htmlFor="email">Correo electrÃ³nico</label>
+              <label htmlFor="email">Correo electrónico</label>
 
               <input
                 id="email"
@@ -137,14 +136,14 @@ function Login({ toggleTheme, theme }) {
             </div>
 
             <div className="form-group">
-              <label htmlFor="password">ContraseÃ±a</label>
+              <label htmlFor="password">Contraseña</label>
 
               <div className="password-wrapper">
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   name="password"
-                  placeholder="Ingresa tu contraseÃ±a"
+                  placeholder="Ingresa tu contraseña"
                   autoComplete="current-password"
                   required
                   disabled={loading}
@@ -166,8 +165,8 @@ function Login({ toggleTheme, theme }) {
               className="login-button"
               disabled={loading}
             >
-              {loading ? 'Verificando...' : 'Iniciar sesiÃ³n'}
-              {!loading && <span>â†’</span>}
+              {loading ? 'Verificando...' : 'Iniciar sesión'}
+              {!loading && <span>→</span>}
             </button>
 
             {error && (
@@ -185,14 +184,14 @@ function Login({ toggleTheme, theme }) {
           </form>
 
           <p className="login-security">
-            <span>â—</span>
-            Acceso protegido mediante autenticaciÃ³n segura.
+            <span>●</span>
+            Acceso protegido mediante autenticación segura.
           </p>
 
         </div>
 
         <div className="login-footer">
-          Â© 2026 Inventory Manager. Todos los derechos reservados.
+          © 2026 Inventory Manager. Todos los derechos reservados.
         </div>
 
       </div>
@@ -201,4 +200,3 @@ function Login({ toggleTheme, theme }) {
 }
 
 export default Login
-

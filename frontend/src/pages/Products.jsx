@@ -85,7 +85,7 @@ function Products() {
       setCategoriesList(data)
     } catch (err) {
       showToast(
-        err.message || 'No fue posible cargar las categorÃ­as.',
+        err.message || 'No fue posible cargar las categorías.',
         'error'
       )
     }
@@ -297,12 +297,12 @@ function Products() {
 
   const renderSortIcon = (field) => {
     if (sortBy !== field) {
-      return <span className="sort-icon inactive">â†•</span>
+      return <span className="sort-icon inactive">↕</span>
     }
 
     return (
       <span className="sort-icon active">
-        {sortDirection === 'asc' ? 'â†‘' : 'â†“'}
+        {sortDirection === 'asc' ? '↑' : '↓'}
       </span>
     )
   }
@@ -443,7 +443,7 @@ function Products() {
         quantity > Number(product.stock)
       ) {
         showToast(
-          `Revisa la cantidad de ${product.name}. Debe ser un nÃºmero entero entre 1 y ${product.stock}.`,
+          `Revisa la cantidad de ${product.name}. Debe ser un número entero entre 1 y ${product.stock}.`,
           'error'
         )
         return
@@ -554,7 +554,7 @@ function Products() {
               Productos seleccionados:{' '}
               <strong>{selectedProductIds.length}</strong>
               {selectedBulkProducts.length !== selectedProductIds.length && (
-                <> Â· Con stock disponible para salida: <strong>{selectedBulkProducts.length}</strong></>
+                <> · Con stock disponible para salida: <strong>{selectedBulkProducts.length}</strong></>
               )}
             </>
           ) : (
@@ -578,7 +578,7 @@ function Products() {
               className="products-clear-selection"
               onClick={clearSelection}
             >
-              Quitar selecciÃ³n
+              Quitar selección
             </button>
           )}
         </div>
@@ -598,10 +598,10 @@ function Products() {
           <div className="products-toolbar">
 
             <div className="products-search">
-              <span>âŒ•</span>
+              <span>⌕</span>
               <input
                 type="search"
-                placeholder="Buscar por nombre, SKU o descripciÃ³n..."
+                placeholder="Buscar por nombre, SKU o descripción..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
@@ -614,9 +614,9 @@ function Products() {
                 onChange={(event) =>
                   setSelectedCategory(event.target.value)
                 }
-                aria-label="Filtrar por categorÃ­a"
+                aria-label="Filtrar por categoría"
               >
-                <option value="all">Todas las categorÃ­as</option>
+                <option value="all">Todas las categorías</option>
 
                 {categories.map((category) => (
                   <option key={category} value={category}>
@@ -653,7 +653,7 @@ function Products() {
             <div className="products-empty">
               <h3>No hay productos registrados</h3>
               <p>
-                Cuando registres productos, aparecerÃ¡n en esta secciÃ³n.
+                Cuando registres productos, aparecerán en esta sección.
               </p>
 
               {isAdmin && (
@@ -669,7 +669,7 @@ function Products() {
             <div className="products-empty">
               <h3>No se encontraron productos</h3>
               <p>
-                Prueba modificando la bÃºsqueda o los filtros.
+                Prueba modificando la búsqueda o los filtros.
               </p>
               <button type="button" onClick={clearFilters}>
                 Limpiar filtros
@@ -713,7 +713,7 @@ function Products() {
                       </button>
                     </th>
 
-                    <th>CategorÃ­a</th>
+                    <th>Categoría</th>
 
                     <th>
                       <button
@@ -741,7 +741,7 @@ function Products() {
                         className="sortable-header"
                         onClick={() => handleSort('min_stock')}
                       >
-                        Stock mÃ­nimo {renderSortIcon('min_stock')}
+                        Stock mínimo {renderSortIcon('min_stock')}
                       </button>
                     </th>
 
@@ -788,9 +788,9 @@ function Products() {
 
                           <small
                             className="product-text-truncate"
-                            title={product.description || 'Sin descripciÃ³n'}
+                            title={product.description || 'Sin descripción'}
                           >
-                            {product.description || 'Sin descripciÃ³n'}
+                            {product.description || 'Sin descripción'}
                           </small>
                         </td>
 
@@ -806,9 +806,9 @@ function Products() {
                         <td>
                           <span
                             className="product-text-truncate"
-                            title={product.category || 'Sin categorÃ­a'}
+                            title={product.category || 'Sin categoría'}
                           >
-                            {product.category || 'Sin categorÃ­a'}
+                            {product.category || 'Sin categoría'}
                           </span>
                         </td>
 
@@ -873,12 +873,12 @@ function Products() {
             </h2>
 
             <p>
-              EstÃ¡s a punto de eliminar{' '}
+              Estás a punto de eliminar{' '}
               <strong>{deletingProduct.name}</strong>.
             </p>
 
             <p>
-              Esta acciÃ³n no se puede deshacer.
+              Esta acción no se puede deshacer.
               Para confirmar, escribe la palabra ELIMINAR.
             </p>
 
@@ -911,7 +911,7 @@ function Products() {
                   confirmationText !== 'ELIMINAR' || deleting
                 }
               >
-                {deleting ? 'Eliminando...' : 'Confirmar eliminaciÃ³n'}
+                {deleting ? 'Eliminando...' : 'Confirmar eliminación'}
               </button>
             </div>
           </section>
@@ -934,7 +934,7 @@ function Products() {
               <div>
                 <h2 id="bulk-exit-title">Registrar salida de productos</h2>
                 <p>
-                  Indica cuÃ¡ntas unidades saldrÃ¡n de cada producto.
+                  Indica cuántas unidades saldrán de cada producto.
                 </p>
               </div>
 
@@ -945,7 +945,7 @@ function Products() {
                 disabled={bulkSaving}
                 aria-label="Cerrar ventana"
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -999,19 +999,19 @@ function Products() {
               >
                 <option value="Venta">Venta</option>
                 <option value="Consumo interno">Consumo interno</option>
-                <option value="Producto daÃ±ado">Producto daÃ±ado</option>
+                <option value="Producto dañado">Producto dañado</option>
                 <option value="Ajuste de inventario">Ajuste de inventario</option>
               </select>
 
               <label htmlFor="bulk-exit-notes">
-                ObservaciÃ³n adicional (opcional)
+                Observación adicional (opcional)
               </label>
 
               <textarea
                 id="bulk-exit-notes"
                 value={bulkNotes}
                 onChange={(event) => setBulkNotes(event.target.value)}
-                placeholder="Agrega algÃºn detalle de la operaciÃ³n..."
+                placeholder="Agrega algún detalle de la operación..."
                 maxLength={450}
                 rows="3"
                 disabled={bulkSaving}
@@ -1020,7 +1020,7 @@ function Products() {
 
             <div className="bulk-exit-footer">
               <span>
-                {selectedBulkProducts.length} producto(s) en esta operaciÃ³n
+                {selectedBulkProducts.length} producto(s) en esta operación
               </span>
 
               <div>
@@ -1053,7 +1053,7 @@ function Products() {
           role="status"
         >
           <span>
-            {toast.type === 'success' ? 'âœ“' : '!'}
+            {toast.type === 'success' ? '✓' : '!'}
           </span>
           {toast.message}
         </div>
@@ -1064,4 +1064,3 @@ function Products() {
 }
 
 export default Products
-

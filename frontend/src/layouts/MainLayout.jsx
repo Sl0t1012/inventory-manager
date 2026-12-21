@@ -13,43 +13,43 @@ function MainLayout({ theme, toggleTheme }) {
     {
       label: 'Inicio',
       path: '/dashboard',
-      icon: 'âŒ‚',
+      icon: '▦',
       roles: ['ADMIN', 'USER'],
     },
     {
       label: 'Productos',
       path: '/products',
-      icon: 'â–¦',
+      icon: '▣',
       roles: ['ADMIN', 'USER'],
     },
     {
       label: 'Movimientos',
       path: '/movements',
-      icon: 'â‡„',
+      icon: '⇄',
       roles: ['ADMIN', 'USER'],
     },
     {
       label: 'Reportes',
       path: '/reports',
-      icon: 'â–¤',
+      icon: '▤',
       roles: ['ADMIN', 'USER'],
     },
     {
-      label: 'CategorÃ­as y proveedores',
+      label: 'Categorías y proveedores',
       path: '/catalogs',
-      icon: 'â–£',
+      icon: '▥',
       roles: ['ADMIN'],
     },
     {
       label: 'Usuarios y seguridad',
       path: '/users',
-      icon: 'âš™',
+      icon: '⚙',
       roles: ['ADMIN'],
     },
     {
       label: 'Mi perfil',
       path: '/profile',
-      icon: 'â—‰',
+      icon: '◉',
       roles: ['ADMIN', 'USER'],
     },
   ]
@@ -74,18 +74,18 @@ function MainLayout({ theme, toggleTheme }) {
 
         <div className="sidebar-brand">
           <div className="sidebar-logo">
-            <span>â–¦</span>
+            <span>▣</span>
           </div>
 
           <div>
             <h2>Inventory Manager</h2>
-            <span>GestiÃ³n de inventario</span>
+            <span>Gestión de inventario</span>
           </div>
         </div>
 
         <div className="sidebar-section">
           <span className="sidebar-section-title">
-            MENÃš PRINCIPAL
+            MENÚ PRINCIPAL
           </span>
 
           <nav className="sidebar-navigation">
@@ -125,8 +125,8 @@ function MainLayout({ theme, toggleTheme }) {
             className="logout-button"
             onClick={handleLogout}
           >
-            <span>â†ª</span>
-            Cerrar sesiÃ³n
+            <span>↪</span>
+            Cerrar sesión
           </button>
         </div>
 
@@ -137,7 +137,7 @@ function MainLayout({ theme, toggleTheme }) {
           type="button"
           className="sidebar-overlay"
           onClick={closeMobileMenu}
-          aria-label="Cerrar menÃº"
+          aria-label="Cerrar menú"
         />
       )}
 
@@ -149,14 +149,14 @@ function MainLayout({ theme, toggleTheme }) {
             type="button"
             className="mobile-menu-button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir menÃº"
+            aria-label="Abrir menú"
           >
-            â˜°
+            ☰
           </button>
 
           <div className="topbar-title">
             <span>Inventory Manager</span>
-            <small>Panel de gestiÃ³n</small>
+            <small>Panel de gestión</small>
           </div>
 
           <div className="topbar-actions">
@@ -167,7 +167,7 @@ function MainLayout({ theme, toggleTheme }) {
               onClick={toggleTheme}
               aria-label="Cambiar tema"
             >
-              {theme === 'dark' ? 'â˜€' : 'â˜¾'}
+              {theme === 'dark' ? '☀' : '☾'}
               <span>
                 {theme === 'dark' ? 'Tema claro' : 'Tema oscuro'}
               </span>
@@ -214,8 +214,8 @@ function MainLayout({ theme, toggleTheme }) {
             className={`mobile-nav-link ${mobileMenuOpen ? 'active' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <span>â˜°</span>
-            <small>MÃ¡s</small>
+            <span>☰</span>
+            <small>Más</small>
           </button>
         </nav>
 
@@ -225,4 +225,3 @@ function MainLayout({ theme, toggleTheme }) {
 }
 
 export default MainLayout
-

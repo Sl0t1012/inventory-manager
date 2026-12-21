@@ -1,4 +1,4 @@
-﻿
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../context/useAuth'
 import categoryService from '../services/categoryService'
@@ -36,9 +36,9 @@ const emptySupplier = {
 
 const supplierFields = [
   {
-    title: 'InformaciÃ³n comercial',
+    title: 'Información comercial',
     fields: [
-      { name: 'name', label: 'RazÃ³n social', required: true },
+      { name: 'name', label: 'Razón social', required: true },
       { name: 'commercial_name', label: 'Nombre comercial' },
       { name: 'rut', label: 'RUT' },
       { name: 'business_activity', label: 'Giro comercial' },
@@ -49,14 +49,14 @@ const supplierFields = [
     title: 'Contacto',
     fields: [
       { name: 'contact_name', label: 'Nombre de contacto' },
-      { name: 'phone', label: 'TelÃ©fono' },
-      { name: 'email', label: 'Correo electrÃ³nico', type: 'email' },
+      { name: 'phone', label: 'Teléfono' },
+      { name: 'email', label: 'Correo electrónico', type: 'email' },
     ],
   },
   {
-    title: 'DirecciÃ³n',
+    title: 'Dirección',
     fields: [
-      { name: 'address', label: 'DirecciÃ³n' },
+      { name: 'address', label: 'Dirección' },
       { name: 'commune', label: 'Comuna' },
       { name: 'city', label: 'Ciudad' },
     ],
@@ -68,7 +68,7 @@ const supplierFields = [
       { name: 'bank_account_holder_rut', label: 'RUT del titular' },
       { name: 'bank_name', label: 'Banco' },
       { name: 'bank_account_type', label: 'Tipo de cuenta' },
-      { name: 'bank_account_number', label: 'NÃºmero de cuenta' },
+      { name: 'bank_account_number', label: 'Número de cuenta' },
     ],
   },
   {
@@ -79,10 +79,10 @@ const supplierFields = [
         label: 'Correo para notificaciones de pago',
         type: 'email',
       },
-      { name: 'payment_method', label: 'MÃ©todo de pago' },
+      { name: 'payment_method', label: 'Método de pago' },
       { name: 'payment_terms', label: 'Condiciones de pago' },
       { name: 'dispatch_conditions', label: 'Condiciones de despacho' },
-      { name: 'product_categories', label: 'CategorÃ­as de productos' },
+      { name: 'product_categories', label: 'Categorías de productos' },
     ],
   },
 ]
@@ -233,8 +233,8 @@ function Catalogs() {
     if (!formData.name.trim()) {
       showToast(
         activeTab === 'categories'
-          ? 'El nombre de la categorÃ­a es obligatorio.'
-          : 'La razÃ³n social del proveedor es obligatoria.',
+          ? 'El nombre de la categoría es obligatorio.'
+          : 'La razón social del proveedor es obligatoria.',
         'error'
       )
       return
@@ -251,10 +251,10 @@ function Catalogs() {
 
         if (editingItem) {
           await categoryService.updateCategory(editingItem.id, data)
-          showToast('CategorÃ­a actualizada correctamente.')
+          showToast('Categoría actualizada correctamente.')
         } else {
           await categoryService.createCategory(data)
-          showToast('CategorÃ­a creada correctamente.')
+          showToast('Categoría creada correctamente.')
         }
       } else {
         const data = { ...formData }
@@ -307,7 +307,7 @@ function Catalogs() {
 
       if (activeTab === 'categories') {
         await categoryService.deleteCategory(deletingItem.id)
-        showToast('CategorÃ­a eliminada correctamente.')
+        showToast('Categoría eliminada correctamente.')
       } else {
         await supplierService.deleteSupplier(deletingItem.id)
         showToast('Proveedor eliminado correctamente.')
@@ -331,7 +331,7 @@ function Catalogs() {
       <section className="catalogs-page">
         <div className="catalogs-empty">
           <h2>Acceso restringido</h2>
-          <p>No tienes permisos para administrar categorÃ­as y proveedores.</p>
+          <p>No tienes permisos para administrar categorías y proveedores.</p>
         </div>
       </section>
     )
@@ -346,10 +346,10 @@ function Catalogs() {
     <section className="catalogs-page">
       <div className="catalogs-heading">
         <div>
-          <span className="panel-eyebrow">ADMINISTRACIÃ“N</span>
-          <h1>CategorÃ­as y proveedores</h1>
+          <span className="panel-eyebrow">ADMINISTRACIÓN</span>
+          <h1>Categorías y proveedores</h1>
           <p>
-            Organiza las categorÃ­as de productos y administra tus proveedores.
+            Organiza las categorías de productos y administra tus proveedores.
           </p>
         </div>
 
@@ -358,7 +358,7 @@ function Catalogs() {
           className="btn-primary"
           onClick={openCreateDrawer}
         >
-          + {activeTab === 'categories' ? 'Nueva categorÃ­a' : 'Nuevo proveedor'}
+          + {activeTab === 'categories' ? 'Nueva categoría' : 'Nuevo proveedor'}
         </button>
       </div>
 
@@ -372,7 +372,7 @@ function Catalogs() {
             setError('')
           }}
         >
-          CategorÃ­as
+          Categorías
           <span>{categories.length}</span>
         </button>
 
@@ -392,12 +392,12 @@ function Catalogs() {
 
       <div className="catalogs-toolbar">
         <div className="catalogs-search">
-          <span>âŒ•</span>
+          <span>⌕</span>
           <input
             type="search"
             placeholder={
               activeTab === 'categories'
-                ? 'Buscar categorÃ­a...'
+                ? 'Buscar categoría...'
                 : 'Buscar proveedor, RUT o contacto...'
             }
             value={search}
@@ -407,7 +407,7 @@ function Catalogs() {
 
         <span className="catalogs-results">
           {currentItems.length}{' '}
-          {activeTab === 'categories' ? 'categorÃ­as' : 'proveedores'}
+          {activeTab === 'categories' ? 'categorías' : 'proveedores'}
         </span>
       </div>
 
@@ -422,7 +422,7 @@ function Catalogs() {
 
       {loading ? (
         <div className="catalogs-empty">
-          <p>Cargando informaciÃ³n...</p>
+          <p>Cargando información...</p>
         </div>
       ) : currentItems.length === 0 ? (
         <div className="catalogs-empty">
@@ -430,12 +430,12 @@ function Catalogs() {
             {search
               ? 'No se encontraron resultados'
               : activeTab === 'categories'
-                ? 'TodavÃ­a no hay categorÃ­as'
-                : 'TodavÃ­a no hay proveedores'}
+                ? 'Todavía no hay categorías'
+                : 'Todavía no hay proveedores'}
           </h3>
           <p>
             {search
-              ? 'Prueba con otro tÃ©rmino de bÃºsqueda.'
+              ? 'Prueba con otro término de búsqueda.'
               : 'Puedes comenzar creando un nuevo registro.'}
           </p>
         </div>
@@ -444,8 +444,8 @@ function Catalogs() {
           <table className="catalogs-table">
             <thead>
               <tr>
-                <th>CategorÃ­a</th>
-                <th>DescripciÃ³n</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
                 <th className="catalogs-actions-heading">Acciones</th>
               </tr>
             </thead>
@@ -455,7 +455,7 @@ function Catalogs() {
                   <td>
                     <strong>{category.name}</strong>
                   </td>
-                  <td>{category.description || 'â€”'}</td>
+                  <td>{category.description || '—'}</td>
                   <td>
                     <div className="catalogs-actions">
                       <button
@@ -487,7 +487,7 @@ function Catalogs() {
                 <th>Proveedor</th>
                 <th>RUT</th>
                 <th>Contacto</th>
-                <th>TelÃ©fono</th>
+                <th>Teléfono</th>
                 <th>Correo</th>
                 <th className="catalogs-actions-heading">Acciones</th>
               </tr>
@@ -501,10 +501,10 @@ function Catalogs() {
                       <small>{supplier.commercial_name}</small>
                     )}
                   </td>
-                  <td>{supplier.rut || 'â€”'}</td>
-                  <td>{supplier.contact_name || 'â€”'}</td>
-                  <td>{supplier.phone || 'â€”'}</td>
-                  <td>{supplier.email || 'â€”'}</td>
+                  <td>{supplier.rut || '—'}</td>
+                  <td>{supplier.contact_name || '—'}</td>
+                  <td>{supplier.phone || '—'}</td>
+                  <td>{supplier.email || '—'}</td>
                   <td>
                     <div className="catalogs-actions">
                       <button
@@ -539,7 +539,7 @@ function Catalogs() {
             <div className="catalogs-drawer-header">
               <div>
                 <span className="panel-eyebrow">
-                  {activeTab === 'categories' ? 'CATEGORÃAS' : 'PROVEEDORES'}
+                  {activeTab === 'categories' ? 'CATEGORÍAS' : 'PROVEEDORES'}
                 </span>
                 <h2>
                   {editingItem ? 'Editar registro' : 'Nuevo registro'}
@@ -553,7 +553,7 @@ function Catalogs() {
                 disabled={saving}
                 aria-label="Cerrar"
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -562,7 +562,7 @@ function Catalogs() {
                 <>
                   <div className="catalogs-field">
                     <label htmlFor="category-name">
-                      Nombre de la categorÃ­a *
+                      Nombre de la categoría *
                     </label>
                     <input
                       id="category-name"
@@ -575,7 +575,7 @@ function Catalogs() {
                   </div>
 
                   <div className="catalogs-field">
-                    <label htmlFor="category-description">DescripciÃ³n</label>
+                    <label htmlFor="category-description">Descripción</label>
                     <textarea
                       id="category-description"
                       name="description"
@@ -658,12 +658,12 @@ function Catalogs() {
       {deletingItem && (
         <div className="catalogs-overlay catalogs-confirm-overlay">
           <div className="catalogs-confirm-dialog">
-            <span className="panel-eyebrow">CONFIRMAR ELIMINACIÃ“N</span>
-            <h2>Â¿Eliminar este registro?</h2>
+            <span className="panel-eyebrow">CONFIRMAR ELIMINACIÓN</span>
+            <h2>¿Eliminar este registro?</h2>
             <p>
               Vas a eliminar{' '}
               <strong>{deletingItem.name}</strong>.
-              Esta acciÃ³n no se puede deshacer.
+              Esta acción no se puede deshacer.
             </p>
 
             <label htmlFor="catalogs-confirmation">
