@@ -1,0 +1,36 @@
+﻿# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos de compilacion
+dist/
+build/
+coverage/
+
+# Archivos temporales y registros
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Respaldos y bases de datos
+backups/
+backup/
+*.sql
+*.dump
+*.backup
+*.bak
+
+# Configuracion local del editor
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
