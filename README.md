@@ -2,7 +2,24 @@
 
 Sistema web full-stack para la gestión y el control de inventario, desarrollado con React, Node.js, Express y PostgreSQL.
 
-Inventory Manager permite administrar productos, controlar existencias, registrar movimientos de inventario y consultar reportes desde una interfaz web. El proyecto está diseñado como una solución genérica que puede servir como base para adaptarse a las necesidades de distintos tipos de negocios.
+Inventory Manager permite administrar productos, controlar existencias, registrar movimientos de inventario y consultar reportes desde una interfaz web moderna. Está concebido como una solución genérica y configurable, que puede adaptarse a las necesidades operativas de distintos tipos de negocios.
+
+## Capturas de pantalla
+
+### Inicio de sesión
+![Inicio de sesión](docs/screenshots/login.png)
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Gestión de productos
+![Productos](docs/screenshots/products.png)
+
+### Movimientos de inventario
+![Movimientos](docs/screenshots/movements.png)
+
+### Reportes
+![Reportes](docs/screenshots/reports.png)
 
 ## Características principales
 
@@ -11,10 +28,11 @@ Inventory Manager permite administrar productos, controlar existencias, registra
 - **Control de existencias:** seguimiento de cantidades disponibles y alertas de stock bajo.
 - **Movimientos de inventario:** registro de entradas y salidas de productos.
 - **Categorías y proveedores:** administración de catálogos.
-- **Reportes:** consulta de inventario actual, productos con stock bajo, entradas y salidas.
+- **Reportes:** consulta del inventario actual, productos con stock bajo, entradas y salidas.
 - **Autenticación:** inicio de sesión mediante credenciales y autenticación con JWT.
 - **Control de acceso por roles:** permisos diferenciados para administradores y usuarios.
 - **Seguridad:** validación de datos, protección de rutas y bloqueo temporal de IP ante múltiples intentos fallidos de inicio de sesión.
+- **Interfaz adaptable:** diseño pensado para facilitar las tareas de administración y consulta del inventario.
 
 ## Tecnologías utilizadas
 
@@ -28,17 +46,18 @@ Inventory Manager permite administrar productos, controlar existencias, registra
 - Node.js
 - Express
 - JavaScript
-- JWT
+- JSON Web Tokens (JWT)
 - bcrypt
 - express-validator
 
 ### Base de datos
 - PostgreSQL
 
-### Herramientas
+### Herramientas de desarrollo
 - Git y GitHub
 - Postman
 - pgAdmin
+- Visual Studio Code
 
 ## Estructura del proyecto
 
@@ -63,13 +82,21 @@ inventory-manager/
 │   │   └── services/
 │   └── package.json
 │
+├── docs/
+│   └── screenshots/
+│       ├── login.png
+│       ├── dashboard.png
+│       ├── products.png
+│       ├── movements.png
+│       └── reports.png
+│
 ├── .gitignore
 └── README.md
 ```
 
 ## Requisitos previos
 
-Para ejecutar el proyecto localmente necesitas:
+Para instalar y ejecutar el proyecto localmente necesitas:
 
 - Node.js
 - npm
@@ -86,6 +113,8 @@ cd inventory-manager
 ```
 
 ### 2. Configurar el backend
+
+Desde la carpeta raíz del proyecto:
 
 ```bash
 cd backend
@@ -130,9 +159,9 @@ El servidor estará disponible en:
 http://localhost:3000
 ```
 
-### 4. Configurar el frontend
+### 4. Configurar e iniciar el frontend
 
-Abre otra terminal y ejecuta:
+Abre otra terminal y, desde la carpeta raíz del proyecto, ejecuta:
 
 ```bash
 cd frontend
@@ -140,7 +169,7 @@ npm install
 npm run dev
 ```
 
-Vite iniciará la aplicación en la dirección local que indique la terminal, normalmente:
+Vite iniciará la aplicación en la dirección local indicada en la terminal, normalmente:
 
 ```text
 http://localhost:5173
@@ -156,22 +185,23 @@ npm run build
 
 ## Seguridad
 
-El proyecto incorpora mecanismos de seguridad como:
+El proyecto incorpora diferentes mecanismos de seguridad:
 
 - Contraseñas protegidas mediante hash con bcrypt.
 - Autenticación basada en JWT.
-- Protección de rutas según roles.
+- Protección de rutas según roles de usuario.
 - Validación de datos recibidos por la API.
 - Restricciones para operaciones administrativas.
 - Bloqueo temporal de IP después de múltiples intentos fallidos de inicio de sesión.
+- Protección de operaciones sensibles, como la eliminación de registros.
 
 **Importante:** no publiques archivos `.env`, contraseñas, tokens ni credenciales reales en el repositorio.
 
 ## Estado del proyecto
 
-Inventory Manager cuenta con una versión funcional de frontend y backend, con integración a PostgreSQL y funcionalidades de gestión de inventario.
+Inventory Manager cuenta con una versión funcional de frontend y backend, integrada con PostgreSQL.
 
-El proyecto se plantea como una base genérica y configurable, con potencial de adaptación a distintos tipos de negocios.
+El proyecto se desarrolla como una solución genérica y configurable, con potencial de adaptación a distintos tipos de negocios y sus respectivos procesos de inventario.
 
 ## Autor
 
@@ -179,8 +209,6 @@ El proyecto se plantea como una base genérica y configurable, con potencial de 
 
 Desarrollador Full Stack Junior
 
-GitHub: https://github.com/Sl0t1012
+GitHub: [Sl0t1012](https://github.com/Sl0t1012)
 
----
-
-Proyecto desarrollado con fines de aprendizaje, portafolio y evolución hacia una solución de gestión de inventario adaptable a pequeños negocios.
+Repositorio: [Inventory Manager](https://github.com/Sl0t1012/inventory-manager)
