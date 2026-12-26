@@ -17,5 +17,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // La regla experimental marca como error el patrón estándar de
+      // cargar datos con una función async dentro de useEffect.
+      'react-hooks/set-state-in-effect': 'off',
+    },
   },
 ])

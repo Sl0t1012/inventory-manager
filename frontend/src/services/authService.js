@@ -40,6 +40,34 @@ const authService = {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
   },
+
+  async register(userData) {
+    return api.post('/auth/register', userData)
+  },
+
+  async getMe() {
+    return api.get('/auth/me')
+  },
+
+  async updateProfile(profileData) {
+    return api.put('/auth/me', profileData)
+  },
+
+  async changePassword(passwordData) {
+    return api.put('/auth/me/password', passwordData)
+  },
+
+  async getBlockedIps() {
+    const data = await api.get('/auth/blocked-ips')
+
+    return Array.isArray(data.blocked_ips) ? data.blocked_ips : []
+  },
+
+  async unlockIp(ipAddress) {
+    return api.post('/auth/blocked-ips/unlock', {
+      ip_address: ipAddress,
+    })
+  },
 }
 
 export default authService

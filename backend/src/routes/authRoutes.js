@@ -8,7 +8,10 @@ const router = express.Router();
 
 const {
     register,
-    login
+    login,
+    getMe,
+    updateMe,
+    changePassword
 } = require('../controllers/authController');
 
 const {
@@ -39,6 +42,16 @@ router.post('/register', register);
 // ========================================
 
 router.post('/login', login);
+
+// ========================================
+// PERFIL DEL USUARIO AUTENTICADO
+// ========================================
+
+router.get('/me', verifyToken, getMe);
+
+router.put('/me', verifyToken, updateMe);
+
+router.put('/me/password', verifyToken, changePassword);
 
 // ========================================
 // CONSULTAR IP BLOQUEADAS (SOLO ADMIN)

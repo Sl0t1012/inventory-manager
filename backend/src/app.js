@@ -131,6 +131,12 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
     console.error('Error del servidor:', err);
 
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({
+            message: 'El cuerpo de la solicitud no es un JSON válido'
+        });
+    }
+
     res.status(500).json({
         message: 'Error interno del servidor'
     });

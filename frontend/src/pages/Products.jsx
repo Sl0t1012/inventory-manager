@@ -1,5 +1,5 @@
-﻿
-import { useEffect, useMemo, useState } from 'react'
+
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../context/useAuth'
 import productService from '../services/productService'
 import categoryService from '../services/categoryService'
@@ -40,26 +40,11 @@ function Products() {
 
   const [toast, setToast] = useState(null)
 
-  useEffect(() => {
-    loadProducts()
-    loadCategories()
+  const showToast = useCallback((message, type = 'success') => {
+    setToast({ message, type })
   }, [])
 
-  useEffect(() => {
-    if (!toast) return
-
-    const timer = window.setTimeout(() => {
-      setToast(null)
-    }, 3500)
-
-    return () => window.clearTimeout(timer)
-  }, [toast])
-
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type })
-  }
-
-  const loadProducts = async () => {
+  const loadProducts = useCallback(async () => {
     try {
       setLoading(true)
       setError('')
@@ -77,9 +62,9 @@ function Products() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  const loadCategories = async () => {
+  const loadCategories = useCallback(async () => {
     try {
       const data = await categoryService.getCategories()
       setCategoriesList(data)
@@ -89,7 +74,22 @@ function Products() {
         'error'
       )
     }
-  }
+  }, [showToast])
+
+  useEffect(() => {
+    loadProducts()
+    loadCategories()
+  }, [loadProducts, loadCategories])
+
+  useEffect(() => {
+    if (!toast) return
+
+    const timer = window.setTimeout(() => {
+      setToast(null)
+    }, 3500)
+
+    return () => window.clearTimeout(timer)
+  }, [toast])
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('es-CL', {

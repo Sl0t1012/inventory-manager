@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import reportService from '../services/reportService'
 
 function getToday() {
@@ -100,7 +100,7 @@ function Reports() {
     [period, selectedPeriod]
   )
 
-  const loadInventory = async () => {
+  const loadInventory = useCallback(async () => {
     try {
       setInventoryLoading(true)
       setInventoryError('')
@@ -116,9 +116,9 @@ function Reports() {
     } finally {
       setInventoryLoading(false)
     }
-  }
+  }, [])
 
-  const loadMovements = async () => {
+  const loadMovements = useCallback(async () => {
     try {
       setMovementsLoading(true)
       setMovementsError('')
@@ -140,15 +140,15 @@ function Reports() {
     } finally {
       setMovementsLoading(false)
     }
-  }
+  }, [periodRange])
 
   useEffect(() => {
     loadInventory()
-  }, [])
+  }, [loadInventory])
 
   useEffect(() => {
     loadMovements()
-  }, [periodRange.start_date, periodRange.end_date])
+  }, [loadMovements])
 
   const filteredInventory = useMemo(() => {
     const searchText = search.trim().toLowerCase()

@@ -330,10 +330,231 @@ const login = async (req, res) => {
 };
 
 // ========================================
+// OBTENER PERFIL DEL USUARIO AUTENTICADO
+// ========================================
+
+const getMe = async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT id, name, email, role, created_at, updated_at
+             FROM users
+             WHERE id = $1`,
+            [req.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Usuario no encontrado'
+            });
+        }
+
+        return res.status(200).json({
+            user: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error('Error al obtener el perfil:', error);
+
+        return res.status(500).json({
+            message: 'Error interno del servidor'
+        });
+    }
+};
+
+// ========================================
+// ACTUALIZAR PERFIL DEL USUARIO AUTENTICADO
+// ========================================
+
+const updateMe = async (req, res) => {
+    try {
+        const { name, email } = req.body || {};
+
+        if (name === undefined && email === undefined) {
+            return res.status(400).json({
+                message: 'Debes indicar el nombre o el correo electrónico'
+            });
+        }
+
+        if (name !== undefined) {
+            if (
+                typeof name !== 'string' ||
+                name.trim().length === 0 ||
+                name.trim().length > 150
+            ) {
+                return res.status(400).json({
+                    message: 'El nombre debe tener entre 1 y 150 caracteres'
+                });
+            }
+        }
+
+        if (email !== undefined) {
+            if (
+                typeof email !== 'string' ||
+                email.trim().length === 0 ||
+                email.trim().length > 150 ||
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+            ) {
+                return res.status(400).json({
+                    message: 'El correo electrónico no es válido'
+                });
+            }
+        }
+
+        const currentResult = await pool.query(
+            `SELECT id, name, email
+             FROM users
+             WHERE id = $1`,
+            [req.user.id]
+        );
+
+        if (currentResult.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Usuario no encontrado'
+            });
+        }
+
+        const currentUser = currentResult.rows[0];
+        const nextName =
+            name === undefined ? currentUser.name : name.trim();
+        const nextEmail =
+            email === undefined
+                ? currentUser.email
+                : email.trim().toLowerCase();
+
+        if (nextEmail !== currentUser.email) {
+            const duplicate = await pool.query(
+                `SELECT id
+                 FROM users
+                 WHERE email = $1
+                   AND id <> $2`,
+                [nextEmail, req.user.id]
+            );
+
+            if (duplicate.rows.length > 0) {
+                return res.status(409).json({
+                    message: 'Ya existe un usuario con ese correo electrónico'
+                });
+            }
+        }
+
+        const result = await pool.query(
+            `UPDATE users
+             SET name = $1,
+                 email = $2,
+                 updated_at = CURRENT_TIMESTAMP
+             WHERE id = $3
+             RETURNING id, name, email, role, created_at, updated_at`,
+            [nextName, nextEmail, req.user.id]
+        );
+
+        return res.status(200).json({
+            message: 'Perfil actualizado correctamente',
+            user: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error('Error al actualizar el perfil:', error);
+
+        if (error.code === '23505') {
+            return res.status(409).json({
+                message: 'Ya existe un usuario con ese correo electrónico'
+            });
+        }
+
+        return res.status(500).json({
+            message: 'Error interno del servidor'
+        });
+    }
+};
+
+// ========================================
+// CAMBIAR CONTRASEÑA DEL USUARIO AUTENTICADO
+// ========================================
+
+const changePassword = async (req, res) => {
+    try {
+        const { current_password, new_password } = req.body || {};
+
+        if (
+            typeof current_password !== 'string' ||
+            current_password.length === 0
+        ) {
+            return res.status(400).json({
+                message: 'Debes indicar tu contraseña actual'
+            });
+        }
+
+        if (
+            typeof new_password !== 'string' ||
+            new_password.length < 8 ||
+            Buffer.byteLength(new_password, 'utf8') > MAX_PASSWORD_BYTES
+        ) {
+            return res.status(400).json({
+                message: 'La nueva contraseña debe tener al menos 8 caracteres y no superar 72 bytes'
+            });
+        }
+
+        if (current_password === new_password) {
+            return res.status(400).json({
+                message: 'La nueva contraseña debe ser diferente a la actual'
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT id, password
+             FROM users
+             WHERE id = $1`,
+            [req.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Usuario no encontrado'
+            });
+        }
+
+        const passwordMatches = await bcrypt.compare(
+            current_password,
+            result.rows[0].password
+        );
+
+        if (!passwordMatches) {
+            return res.status(400).json({
+                message: 'La contraseña actual no es correcta'
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(new_password, 10);
+
+        await pool.query(
+            `UPDATE users
+             SET password = $1,
+                 updated_at = CURRENT_TIMESTAMP
+             WHERE id = $2`,
+            [hashedPassword, req.user.id]
+        );
+
+        return res.status(200).json({
+            message: 'Contraseña actualizada correctamente'
+        });
+
+    } catch (error) {
+        console.error('Error al cambiar la contraseña:', error);
+
+        return res.status(500).json({
+            message: 'Error interno del servidor'
+        });
+    }
+};
+
+// ========================================
 // EXPORTAR FUNCIONES
 // ========================================
 
 module.exports = {
     register,
-    login
+    login,
+    getMe,
+    updateMe,
+    changePassword
 };

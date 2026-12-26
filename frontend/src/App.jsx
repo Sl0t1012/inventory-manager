@@ -9,6 +9,7 @@ import {
 
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminRoute from './components/AdminRoute'
 
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -16,6 +17,8 @@ import Products from './pages/Products'
 import Movements from './pages/Movements'
 import Reports from './pages/Reports'
 import Catalogs from './pages/Catalogs'
+import Users from './pages/Users'
+import Profile from './pages/Profile'
 
 import MainLayout from './layouts/MainLayout'
 
@@ -82,11 +85,26 @@ function App() {
                   element={<Reports />}
                 />
 
-                {/* CATEGORÍAS Y PROVEEDORES */}
+                {/* MI PERFIL */}
                 <Route
-                  path="/catalogs"
-                  element={<Catalogs />}
+                  path="/profile"
+                  element={<Profile />}
                 />
+
+                {/* RUTAS SOLO ADMINISTRADORES */}
+                <Route element={<AdminRoute />}>
+                  {/* CATEGORÍAS Y PROVEEDORES */}
+                  <Route
+                    path="/catalogs"
+                    element={<Catalogs />}
+                  />
+
+                  {/* USUARIOS Y SEGURIDAD */}
+                  <Route
+                    path="/users"
+                    element={<Users />}
+                  />
+                </Route>
 
               </Route>
             </Route>
